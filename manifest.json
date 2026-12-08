@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "XScroll",
+  "version": "0.1",
+  "description": "A video viewer and slideshow for X.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*", "https://abs.twimg.com/*"],
+  "action": { "default_popup": "options.html", "default_icon": "icons/scroll.svg" },
+  "icons": { "48": "icons/scroll.svg", "96": "icons/scroll.svg" },
+  "background": { "scripts": ["src/background.js"], "type": "module" },
+  "browser_specific_settings": { "gecko": { "id": "xscroll@local.invalid", "strict_min_version": "128.0" } },
+  "commands": { "timeline": { "description": "Open Timeline Slideshow" } },
+  "content_scripts": [{
+    "matches": ["https://x.com/*", "https://twitter.com/*"],
+    "js": ["src/bootstrap.js"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["src/content.js", "src/viewer.js", "src/x-dom.js", "src/x-web.js", "src/model.js", "src/viewer.css"],
+    "matches": ["https://x.com/*", "https://twitter.com/*"]
+  }]
+}

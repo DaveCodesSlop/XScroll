@@ -1,0 +1,10 @@
+{
+  "name": "xscroll",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/xscroll.test.js",
+    "pack": "python3 package.py"
+  }
+}

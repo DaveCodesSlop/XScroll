@@ -1,0 +1,10 @@
+:root { color-scheme: dark; font: 14px system-ui; background: #132227; color: #fcf4e7; }
+body { margin: 0; min-width: 280px; }
+main { padding: 18px; }
+h1 { margin: 0 0 16px; font-size: 19px; letter-spacing: -.03em; }
+label { display: grid; gap: 6px; margin: 12px 0; }
+label[hidden] { display: none; }
+.check { display: flex; align-items: center; }
+select { padding: 7px; background: #223739; color: inherit; border: 1px solid #648884; border-radius: 5px; }
+input { accent-color: #62d9c2; }
+#status { color: #fac9a5; margin: 0; }

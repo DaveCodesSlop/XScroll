@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XScroll settings</title>
+<link rel="stylesheet" href="options.css">
+<main>
+  <h1>XScroll</h1>
+  <label>When a video ends
+    <select id="videoPlayback">
+      <option value="advance">Play the next clip</option>
+      <option value="loop">Repeat this clip</option>
+    </select>
+  </label>
+  <label class="check"><input id="includeImages" type="checkbox"> Include images in Timeline Slideshow</label>
+  <label id="imageDuration">Time per image
+    <select id="imageIntervalSeconds">
+      <option value="2">2 seconds</option><option value="3">3 seconds</option>
+      <option value="4">4 seconds</option><option value="5">5 seconds</option>
+      <option value="8">8 seconds</option><option value="10">10 seconds</option>
+    </select>
+  </label>
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="src/options.js"></script>
+</html>
