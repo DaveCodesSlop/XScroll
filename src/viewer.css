@@ -67,7 +67,8 @@ button:disabled { opacity: .55; cursor: default; }
 .caption { margin-block: 5px; max-height: 4.35em; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
 .caption[data-expanded] { overflow-y: auto; overscroll-behavior: contain; }
 a { color: var(--accent); }
-.more { padding: 0 6px; margin-inline-end: 8px; font-size: 12px; }
+.post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.more { padding: 0 6px; font-size: 12px; }
 .notice {
   position: absolute; z-index: 3; bottom: 8px; left: 50%; transform: translateX(-50%);
   width: max-content; max-width: calc(100% - 36px); padding: 7px 11px;

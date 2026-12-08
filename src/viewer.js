@@ -35,8 +35,12 @@ const markup = `
       <button class="follow" disabled>Checking…</button>
     </div>
     <div class="caption" tabindex="0"></div>
-    <button class="more" aria-expanded="false" hidden>Read more</button>
-    <a class="post-link">Open post on X</a>
+    <div class="post-actions">
+      <button class="more" aria-expanded="false" hidden>Read more</button>
+      <a class="post-link">Open post on X</a>
+      <button class="copy-link">Copy link</button>
+      <button class="copy-embed">Copy embed link</button>
+    </div>
     <p class="follow-status" role="status" hidden></p>
   </section>
 </section></div>`;
@@ -75,6 +79,7 @@ export class Viewer {
       "frame", "backdrop", "stage", "media", "notice", "controls", "card", "menu", "close", "play", "progress",
       "elapsed", "mute", "volume", "speed", "like", "back", "forward", "fullscreen", "previous", "next",
       "menu-like", "from", "profile", "follow", "caption", "more", "post-link", "follow-status",
+      "copy-link", "copy-embed",
     ].map(key => [key, this.root.querySelector(`.${key}`)]));
     this.listen();
     document.documentElement.append(this.host);
@@ -419,6 +424,20 @@ export class Viewer {
     }
   }
 
+  async copyPostLink(embed) {
+    const item = this.current;
+    if (!item) return;
+    const host = embed ? "fixvx.com" : "x.com";
+    const url = `https://${host}/${item.handle}/status/${item.id}`;
+    let message = embed ? "Embed link copied." : "Post link copied.";
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      message = "Could not copy the link.";
+    }
+    if (this.current === item && !this.life.signal.aborted) this.show(message);
+  }
+
   renderCaption(item, preserve = false) {
     const elements = this.parts;
     if (!preserve) elements.caption.removeAttribute("data-expanded");
@@ -655,6 +674,8 @@ export class Viewer {
     for (const key of ["forward", "next"]) click(key, () => { if (!this.loading) void this.navigate(this.index + 1); });
     click("fullscreen", () => void this.toggleFullscreen());
     click("follow", () => void this.toggleFollow());
+    click("copy-link", () => void this.copyPostLink(false));
+    click("copy-embed", () => void this.copyPostLink(true));
     const toggleCaption = () => {
       if (p.more.hidden) return;
       p.caption.toggleAttribute("data-expanded");
