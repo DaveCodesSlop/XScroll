@@ -1,6 +1,6 @@
 # XScroll
 
-**Version 0.1 beta.** XScroll is a Firefox WebExtension for browsing videos on X, with an in-page viewer and an optional timeline slideshow.
+**Version 0.1 beta.** XScroll is a Firefox WebExtension for browsing videos on X, with an in-page viewer and an optional timeline slideshow. XScroll enhances the desktop experience to emulate the video scrolling functionality that is available on X mobile apps.
 
 ## Try it locally
 
